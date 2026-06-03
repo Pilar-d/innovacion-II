@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Artesano</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/styles/estilos_panel.css">
+    <link rel="stylesheet" href="/styles/styles.css">
+</head>
+<body>
+
+    <!-- Sidebar Artesano -->
+    <aside class="sidebar">
+        <div class="perfil-sidebar">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Avatar Artesano">
+            <h5 class="mb-0">Juan Taller</h5>
+            <small>Artesano Textil</small>
+        </div>
+        <ul class="menu-sidebar">
+            <li><a href="artesano_dashboard.html" class="activo"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a></li>
+            <li><a href="artesano_gestionstock.html"><i class="bi bi-box-seam me-2"></i> Gestión de Stock</a></li>
+            <li><a href="artesano_ordenesdecompra.html"><i class="bi bi-cart-check me-2"></i> Órdenes de Compra</a></li>
+            <li><a href="artesano_misproductos.html"><i class="bi bi-tags me-2"></i> Mis Productos</a></li>
+        </ul>
+        <div class="configuraciones">
+            <ul class="menu-sidebar">
+                <li><a href="artesano_configuraciones.html"><i class="bi bi-gear me-2"></i> Configuraciones</a></li>
+                <li><a href="/index.html"><i class="bi bi-box-arrow-left me-2"></i> Cerrar Sesión</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="contenido-principal">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold">Dashboard Comercial</h2>
+            <button class="btn btn-outline-secondary btn-sm" onclick="cargarDatosSimulados()"><i class="bi bi-arrow-clockwise"></i> Refrescar Datos</button>
+        </div>
+
+        <!-- Tarjetas de Métricas Rápidas -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card p-3 border-0 shadow-sm rounded-4 border-start border-4 border-success">
+                    <h6 class="text-muted">Ingresos Totales (Mes)</h6>
+                    <h3 class="fw-bold" id="txt-ingresos">$0</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3 border-0 shadow-sm rounded-4 border-start border-4 border-primary">
+                    <h6 class="text-muted">Artículos Vendidos</h6>
+                    <h3 class="fw-bold" id="txt-ventas">0</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3 border-0 shadow-sm rounded-4 border-start border-4 border-warning">
+                    <h6 class="text-muted">Visitas al Perfil</h6>
+                    <h3 class="fw-bold">1,245</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráficos con Chart.js -->
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card p-4 border-0 shadow-sm rounded-4 h-100">
+                    <h5 class="fw-bold mb-3">Tendencia de Ventas (Últimos 6 meses)</h5>
+                    <canvas id="graficoVentas"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card p-4 border-0 shadow-sm rounded-4 h-100">
+                    <h5 class="fw-bold mb-3">Categorías más Vendidas</h5>
+                    <canvas id="graficoCategorias"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts de Bootstrap y Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/js/artensano.js"></script>
+    <script src="/js/script.js"></script>
+</body>
+</html>

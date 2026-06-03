@@ -1,0 +1,90 @@
+/* Paleta de colores */
+:root {
+    --color-primario: #8B5A2B;
+    --color-secundario: #F4EBE1;
+    --color-acento: #D2691E;
+    --color-oscuro: #2C1A0A;
+    --ancho-sidebar: 260px;
+}
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+/* Sidebar Estilos */
+.sidebar {
+    width: var(--ancho-sidebar);
+    background-color: var(--color-primario);
+    color: white;
+    height: 100vh;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.perfil-sidebar {
+    text-align: center;
+    padding: 2rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.perfil-sidebar img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid var(--color-secundario);
+    object-fit: cover;
+    margin-bottom: 1rem;
+}
+
+.menu-sidebar {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.menu-sidebar li a {
+    display: block;
+    padding: 1rem 1.5rem;
+    color: #f4ebe1;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.menu-sidebar li a:hover, .menu-sidebar li a.activo {
+    background-color: rgba(0,0,0,0.2);
+    border-left: 4px solid var(--color-acento);
+}
+
+.configuraciones {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 1rem;
+}
+
+/* Contenido Principal */
+.contenido-principal {
+    margin-left: var(--ancho-sidebar);
+    width: calc(100% - var(--ancho-sidebar));
+    padding: 2rem;
+}
+
+/* Tarjetas Botón */
+.tarjeta-btn {
+    border-radius: 15px;
+    border: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--color-oscuro);
+}
+
+.tarjeta-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}

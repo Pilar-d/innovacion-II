@@ -1,0 +1,107 @@
+/* Paleta de colores personalizada */
+:root {
+    --color-primario: #8B5A2B;   
+    --color-secundario: #F4EBE1; 
+    --color-acento: #D2691E;     
+    --color-oscuro: #2C1A0A;     
+}
+
+body {
+    background-color: #fdfbf9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--color-oscuro);
+}
+
+/* Navbar */
+.navbar-custom {
+    background-color: var(--color-primario);
+}
+.navbar-custom .nav-link {
+    color: #f4ebe1 !important;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.navbar-custom .nav-link:hover {
+    color: var(--color-secundario) !important;
+    text-decoration: underline;
+}
+
+/* Sección Hero */
+.hero-section {
+    background: linear-gradient(rgba(44, 26, 10, 0.75), rgba(44, 26, 10, 0.75)), 
+                url('https://images.unsplash.com/photo-1513519245088-0e12902e5a38?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+    color: white;
+    padding: 80px 0;
+    text-align: center;
+}
+
+/* Estilos del Carrusel */
+.carousel-imagen {
+    height: 450px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+.carousel-caption-custom {
+    background-color: rgba(44, 26, 10, 0.7);
+    border-radius: 12px;
+    padding: 1.5rem;
+    bottom: 2rem;
+}
+
+/* Tarjetas de Opciones */
+.tarjeta-opcion {
+    border: none;
+    border-radius: 16px;
+    background-color: white;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+.tarjeta-opcion:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(44, 26, 10, 0.12);
+}
+
+.icono-contenedor {
+    width: 65px;
+    height: 65px;
+    background-color: var(--color-secundario);
+    color: var(--color-acento);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    margin: 0 auto 1.5rem auto;
+}
+
+/* Botones personalizados */
+.btn-acento {
+    background-color: var(--color-acento);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+.btn-acento:hover {
+    background-color: #b85c18;
+    color: white;
+}
+
+.btn-outline-artesano {
+    border: 2px solid var(--color-primario);
+    color: var(--color-primario);
+    font-weight: 600;
+}
+.btn-outline-artesano:hover {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+/* Estilos del Modal de Login */
+.nav-tabs-login .nav-link {
+    color: var(--color-primario);
+    font-weight: 600;
+}
+.nav-tabs-login .nav-link.active {
+    color: var(--color-acento) !important;
+    border-color: var(--color-acento) var(--color-acento) #fff !important;
+}

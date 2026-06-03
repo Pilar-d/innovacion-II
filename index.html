@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MercadoArtesano - Inicio</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Tu archivo CSS personalizado -->
+    <link rel="stylesheet" href="./styles/styles.css">
+</head>
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="#">
+                <i class="bi bi-hammer me-2"></i>MercadoArtesano
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="#destacados"><i class="bi bi-star me-1"></i> Destacados</a>
+                    </li>
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="#opciones"><i class="bi bi-grid-3x3-gap me-1"></i> Opciones</a>
+                    </li>
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="#"><i class="bi bi-bag-heart me-1"></i> Vitrina</a>
+                    </li>
+                    <!-- Botón Destacado -->
+                    <li class="nav-item mt-2 mt-lg-0">
+                        <button class="btn btn-light text-dark fw-bold px-4 rounded-pill shadow-sm" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            <i class="bi bi-person-circle me-1"></i> Ingresar
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECCIÓN HERO (Bienvenida) -->
+    <header class="hero-section d-flex align-items-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Valoramos el Oficio Hecho a Mano</h1>
+            <p class="lead mb-4 fs-4">Conectamos el talento de nuestros artesanos con compradores que buscan piezas únicas y con historia.</p>
+            <a href="#destacados" class="btn btn-acento btn-lg px-5 py-3 rounded-pill shadow">Explorar Novedades</a>
+        </div>
+    </header>
+
+    <!-- SECCIÓN CARRUSEL DE DESTACADOS -->
+    <section id="destacados" class="container my-5 pt-4">
+        <h2 class="text-center fw-bold mb-4" style="color: var(--color-primario);">Artesanías Destacadas</h2>
+        
+        <div id="carruselArtesanias" class="carousel slide carousel-fade shadow-sm rounded-4" data-bs-ride="carousel">
+            <!-- Indicadores -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carruselArtesanias" data-bs-slide-to="0" class="active" aria-current="true"></button>
+                <button type="button" data-bs-target="#carruselArtesanias" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#carruselArtesanias" data-bs-slide-to="2"></button>
+            </div>
+            
+            <!-- Diapositivas -->
+            <div class="carousel-inner rounded-4">
+                <div class="carousel-item active" data-bs-interval="4000">
+                    <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="d-block w-100 carousel-imagen" alt="Alfarería Local">
+                    <div class="carousel-caption d-none d-md-block carousel-caption-custom mx-auto" style="max-width: 600px;">
+                        <h4 class="fw-bold">Alfarería Tradicional</h4>
+                        <p class="mb-0">Piezas únicas moldeadas a mano, un rescate de nuestras raíces y técnicas ancestrales.</p>
+                    </div>
+                </div>
+                <div class="carousel-item" data-bs-interval="4000">
+                    <img src="https://images.unsplash.com/photo-1606722590583-6951b5ea92ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="d-block w-100 carousel-imagen" alt="Textiles a Telar">
+                    <div class="carousel-caption d-none d-md-block carousel-caption-custom mx-auto" style="max-width: 600px;">
+                        <h4 class="fw-bold">Tejidos a Telar</h4>
+                        <p class="mb-0">Mantas y ponchos elaborados en fina lana de oveja con tintes naturales.</p>
+                    </div>
+                </div>
+                <div class="carousel-item" data-bs-interval="4000">
+                    <img src="https://images.unsplash.com/photo-1620021544431-15b57f2010fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="d-block w-100 carousel-imagen" alt="Orfebrería Fina">
+                    <div class="carousel-caption d-none d-md-block carousel-caption-custom mx-auto" style="max-width: 600px;">
+                        <h4 class="fw-bold">Orfebrería Exclusiva</h4>
+                        <p class="mb-0">Joyas forjadas a mano en plata con incrustaciones de piedras locales.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Controles -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#carruselArtesanias" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carruselArtesanias" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE OPCIONES PRINCIPALES DEL SITIO -->
+    <main id="opciones" class="container my-5 py-4">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold" style="color: var(--color-primario);">¿Qué deseas gestionar hoy?</h2>
+            <p class="text-muted">Accede directamente a los distintos módulos y vistas de la plataforma.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <!-- Opción 1: Catálogo -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card tarjeta-opcion h-100 p-4 text-center">
+                    <div class="card-body d-flex flex-column">
+                        <div class="icono-contenedor"><i class="bi bi-shop"></i></div>
+                        <h4 class="card-title fw-bold mb-3">Tienda para el Usuario</h4>
+                        <p class="card-text text-muted flex-grow-1">Catálogo principal organizado por categorías.</p>
+                        <a href="#" class="btn btn-outline-artesano w-100 mt-3 rounded-pill">Ver Catálogo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Opción 2: Procesos -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card tarjeta-opcion h-100 p-4 text-center">
+                    <div class="card-body d-flex flex-column">
+                        <div class="icono-contenedor"><i class="bi bi-play-circle"></i></div>
+                        <h4 class="card-title fw-bold mb-3">Proceso Creativo</h4>
+                        <p class="card-text text-muted flex-grow-1">Espacio audiovisual donde los artesanos comparten videos trabajando.</p>
+                        <a href="#" class="btn btn-outline-artesano w-100 mt-3 rounded-pill">Ver Videos</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Opción 3: Portal del Artesano -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card tarjeta-opcion h-100 p-4 text-center">
+                    <div class="card-body d-flex flex-column">
+                        <div class="icono-contenedor"><i class="bi bi-speedometer2"></i></div>
+                        <h4 class="card-title fw-bold mb-3">Portal del Artesano</h4>
+                        <p class="card-text text-muted flex-grow-1">Panel de control exclusivo de administración y métricas.</p>
+                        <button class="btn btn-acento w-100 mt-3 rounded-pill" data-bs-toggle="modal" data-bs-target="#loginModal" onclick="activarTab('artesano')">
+                            Acceder al Panel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL DE INICIO DE SESIÓN -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+                <div class="modal-header border-0 pb-0 justify-content-end">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-0 px-4 pb-4">
+                    <h3 class="text-center fw-bold mb-4" style="color: var(--color-primario);">Ingreso al Sistema</h3>
+                    
+                    <ul class="nav nav-tabs nav-tabs-login justify-content-center mb-4" id="loginTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="cliente-tab" data-bs-toggle="tab" data-bs-target="#cliente-panel" type="button" role="tab" aria-controls="cliente-panel" aria-selected="true">
+                                <i class="bi bi-cart me-1"></i> Soy Cliente
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="artesano-tab" data-bs-toggle="tab" data-bs-target="#artesano-panel" type="button" role="tab" aria-controls="artesano-panel" aria-selected="false">
+                                <i class="bi bi-shield-lock me-1"></i> Administrador
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="loginTabsContent">
+                        <div class="tab-pane fade show active" id="cliente-panel" role="tabpanel" aria-labelledby="cliente-tab">
+                            <form id="formCliente" onsubmit="procesarLogin(event, 'Cliente')">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Correo Electrónico</label>
+                                    <input type="email" class="form-control py-2" placeholder="ejemplo@correo.cl" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">Contraseña</label>
+                                    <input type="password" class="form-control py-2" placeholder="••••••••" required>
+                                </div>
+                                <button type="submit" class="btn btn-acento w-100 py-2 rounded-pill fs-5">Iniciar Sesión</button>
+                            </form>
+                        </div>
+                        <!-- Formulario Artesano -->
+                        <div class="tab-pane fade" id="artesano-panel" role="tabpanel" aria-labelledby="artesano-tab">
+                            <form id="formArtesano" onsubmit="procesarLogin(event, 'Administrador/Artesano')">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">RUT o Usuario Administrativo</label>
+                                    <input type="text" class="form-control py-2" placeholder="12.345.678-9" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">Clave de Seguridad</label>
+                                    <input type="password" class="form-control py-2" placeholder="••••••••" required>
+                                </div>
+                                <button type="submit" class="btn btn-outline-artesano w-100 py-2 rounded-pill fs-5">Acceder al Portal</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-1">&copy; 2026 MercadoArtesano S.A. Todos los derechos reservados.</p>
+            <small class="text-muted">Diseño optimizado para entornos web y dispositivos móviles.</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Tu archivo JS personalizado -->
+    <script src="./script/script.js"></script>
+    <script>
+        function procesarLogin(event, tipoUsuario) {
+        // 1. Evitamos que la página se recargue por defecto
+        event.preventDefault();
+    
+        // 2. Evaluamos qué rol está iniciando sesión para redirigir
+        if (tipoUsuario === 'Cliente') {
+            window.location.href = "./html/cliente/cliente_dashboard.html"; // Asegúrate de que la ruta coincida con donde guardaste el archivo
+            
+        } else if (tipoUsuario === 'Administrador/Artesano') {
+            window.location.href = "./html/artesano/artesano_dashboard.html"; // Asegúrate de que la ruta coincida
+        }
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recomendados - MercadoArtesano</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/styles/estilos_panel.css">
+    <link rel="stylesheet" href="/styles/styles.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="perfil-sidebar">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Avatar Cliente">
+            <h5 class="mb-0">María Pérez</h5>
+            <small>Cliente frecuente</small>
+        </div>
+        <ul class="menu-sidebar">
+            <li><a href="cliente_articulos.html"><i class="bi bi-house me-2"></i> Inicio</a></li>
+            <li><a href="cliente_articulos.html"><i class="bi bi-shop me-2"></i> Ver Artículos</a></li>
+            <li><a href="cliente_miscompras.html"><i class="bi bi-bag-check me-2"></i> Mis Compras</a></li>
+            <li><a href="cliente_recomendados.html" class="activo"><i class="bi bi-star me-2"></i> Recomendados</a></li>
+        </ul>
+        <div class="configuraciones">
+            <ul class="menu-sidebar">
+                <li><a href="#"><i class="bi bi-gear me-2"></i> Configuraciones</a></li>
+                <li><a href="./index.html"><i class="bi bi-box-arrow-left me-2"></i> Cerrar Sesión</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="contenido-principal">
+        <h2 class="fw-bold mb-2">Especialmente para ti</h2>
+        <p class="text-muted mb-4">Basado en tus últimas compras de la categoría <strong>Textil</strong>.</p>
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100 bg-light">
+                    <img src="https://images.unsplash.com/photo-1584835686001-f111f185c147?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" class="card-img-top rounded-top-4" alt="Poncho">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <span class="badge bg-warning text-dark"><i class="bi bi-star-fill"></i> Novedad</span>
+                        </div>
+                        <h5 class="card-title fw-bold">Poncho de Lana Cruda</h5>
+                        <p class="text-muted small">Artesanías del Sur</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <h4 class="fw-bold mb-0" style="color: var(--color-primario);">$65.000</h4>
+                            <button class="btn btn-dark rounded-pill px-4">Ver detalle</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100 bg-light">
+                    <img src="https://images.unsplash.com/photo-1621258661906-8dcebc290875?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" class="card-img-top rounded-top-4" alt="Cojines">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <span class="badge bg-info text-dark">Combina con tu estilo</span>
+                        </div>
+                        <h5 class="card-title fw-bold">Set de Cojines Bordados</h5>
+                        <p class="text-muted small">Taller Textil Nativo</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <h4 class="fw-bold mb-0" style="color: var(--color-primario);">$32.000</h4>
+                            <button class="btn btn-dark rounded-pill px-4">Ver detalle</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento de Envío - MercadoArtesano</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../styles/estilos_panel.css">
+    <link rel="stylesheet" href="../../styles/styles.css">
+    <style>
+        .map-container {
+            height: 400px;
+            background: #e9ecef url('https://user-images.githubusercontent.com/11261317/103309204-63806100-4a1e-11eb-9118-490b4d457635.png') center/cover;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--color-primario);
+        }
+        .truck-icon {
+            position: absolute;
+            font-size: 2.5rem;
+            color: var(--color-acento);
+            transition: all 2s ease-in-out;
+            z-index: 10;
+        }
+        .ruta-linea {
+            position: absolute;
+            border-top: 5px dashed var(--color-primario);
+            width: 80%;
+            top: 50%;
+            left: 10%;
+            opacity: 0.3;
+        }
+        .punto-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--color-primario);
+            border-radius: 50%;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card border-0 shadow-lg rounded-4">
+                    <div class="card-body p-4 p-md-5">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2 class="fw-bold m-0"><i class="bi bi-truck me-2"></i>Estado de tu Pedido</h2>
+                            <button class="btn btn-outline-secondary rounded-pill" onclick="history.back()">Volver</button>
+                        </div>
+
+                        <div class="row g-4 mb-5">
+                            <div class="col-md-3 text-center border-end">
+                                <small class="text-muted d-block">Nº Seguimiento</small>
+                                <strong id="track-number" class="fs-5 text-uppercase">---</strong>
+                            </div>
+                            <div class="col-md-3 text-center border-end">
+                                <small class="text-muted d-block">Fecha Salida</small>
+                                <strong id="track-salida" class="fs-5">---</strong>
+                            </div>
+                            <div class="col-md-3 text-center border-end">
+                                <small class="text-muted d-block">Ruta</small>
+                                <strong id="track-ruta" class="fs-5">---</strong>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <small class="text-muted d-block">Llegada Estimada</small>
+                                <strong id="track-llegada" class="fs-5 text-success">---</strong>
+                            </div>
+                        </div>
+
+                        <div class="map-container mb-4">
+                            <div class="ruta-linea"></div>
+                            <div class="punto-dot" style="top: 48%; left: 8%;" title="Origen"></div>
+                            <div class="punto-dot" style="top: 48%; right: 8%;" title="Destino"></div>
+                            <i class="bi bi-truck truck-icon" id="truck" style="top: 40%; left: 10%;"></i>
+                        </div>
+
+                        <div class="alert alert-light border rounded-4">
+                            <h5 class="fw-bold"><i class="bi bi-info-circle me-2"></i>Detalle de Ruta</h5>
+                            <p class="mb-0" id="track-status-text">Cargando información del transporte...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const ordenID = urlParams.get('orden');
+            const trackingData = JSON.parse(localStorage.getItem('tracking_' + ordenID));
+
+            if (trackingData) {
+                document.getElementById('track-number').innerText = trackingData.id;
+                document.getElementById('track-salida').innerText = trackingData.fechaSalida;
+                document.getElementById('track-ruta').innerText = trackingData.ruta;
+                document.getElementById('track-llegada').innerText = trackingData.fechaLlegada;
+                document.getElementById('track-status-text').innerText = `El camión ha salido de la bodega en ${trackingData.ruta.split(' - ')[0]} y se dirige a su destino.`;
+                
+                // Animación del camión según estado
+                const truck = document.getElementById('truck');
+                setTimeout(() => {
+                    truck.style.left = "45%"; // Mueve el camión al centro para simular tránsito
+                }, 1000);
+            } else {
+                alert("Información de seguimiento no disponible aún.");
+            }
+        });
+    </script>
+</body>
+</html>

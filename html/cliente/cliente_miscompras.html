@@ -6,32 +6,45 @@
     <title>Mis Compras - MercadoArtesano</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="/styles/estilos_panel.css">
-    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="../../styles/estilos_panel.css">
+    <link rel="stylesheet" href="../../styles/styles.css">
 </head>
 <body>
 
-    <aside class="sidebar">
+    <!-- TOPBAR MÓVIL -->
+    <div class="d-md-none text-white p-3 d-flex justify-content-between align-items-center position-fixed top-0 w-100 z-3" style="background-color: var(--color-primario);">
+        <h5 class="m-0 fw-bold"><i class="bi bi-hammer me-2"></i>Mis Compras</h5>
+        <button class="btn btn-outline-light btn-sm" data-bs-toggle="offcanvas" data-bs-target="#sidebarPanel">
+            <i class="bi bi-list fs-4"></i>
+        </button>
+    </div>
+
+    <!-- SIDEBAR RESPONSIVA COMPLETA -->
+    <aside class="sidebar offcanvas-md offcanvas-start" tabindex="-1" id="sidebarPanel">
+        <div class="offcanvas-header d-md-none justify-content-end pb-0 border-bottom" style="border-color: rgba(255,255,255,0.1) !important;">
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebarPanel"></button>
+        </div>
         <div class="perfil-sidebar">
             <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Avatar Cliente">
             <h5 class="mb-0">María Pérez</h5>
             <small>Cliente frecuente</small>
         </div>
         <ul class="menu-sidebar">
-            <li><a href="cliente_articulos.html"><i class="bi bi-house me-2"></i> Inicio</a></li>
+            <li><a href="cliente_dashboard.html"><i class="bi bi-house me-2"></i> Inicio</a></li>
             <li><a href="cliente_articulos.html"><i class="bi bi-shop me-2"></i> Ver Artículos</a></li>
             <li><a href="cliente_miscompras.html" class="activo"><i class="bi bi-bag-check me-2"></i> Mis Compras</a></li>
             <li><a href="cliente_recomendados.html"><i class="bi bi-star me-2"></i> Recomendados</a></li>
         </ul>
-        <div class="configuraciones">
+        <div class="configuraciones mt-auto">
             <ul class="menu-sidebar">
                 <li><a href="#"><i class="bi bi-gear me-2"></i> Configuraciones</a></li>
-                <li><a href="./index.html"><i class="bi bi-box-arrow-left me-2"></i> Cerrar Sesión</a></li>
+                <li><a href="../../index.html"><i class="bi bi-box-arrow-left me-2"></i> Cerrar Sesión</a></li>
             </ul>
         </div>
     </aside>
 
-    <main class="contenido-principal">
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido-principal mt-5 pt-4 mt-md-0 pt-md-4">
         <h2 class="fw-bold mb-4">Historial de Compras</h2>
         
         <div class="card border-0 shadow-sm rounded-4 p-4">
@@ -48,21 +61,37 @@
                         </tr>
                     </thead>
                     <tbody>
+                        <!-- ORDEN CON SEGUIMIENTO EN TIEMPO REAL -->
                         <tr>
-                            <td>#ORD-0012</td>
+                            <td class="fw-bold">#ORD-0012</td>
                             <td>12 Mayo 2026</td>
                             <td>Manta a Telar Mapuche (1)</td>
                             <td class="fw-bold">$45.000</td>
-                            <td><span class="badge bg-success rounded-pill px-3">Entregado</span></td>
-                            <td><button class="btn btn-sm btn-outline-primary">Ver Boleta</button></td>
+                            <td><span class="badge bg-warning text-dark rounded-pill px-3" id="estado-ORD-0012">Pendiente</span></td>
+                            <td>
+                                <!-- Botón que lleva al mapa de seguimiento -->
+                                <a href="seguimiento.html?orden=ORD-0012" class="btn btn-sm btn-outline-primary me-1" title="Ver Seguimiento">
+                                    <i class="bi bi-geo-alt-fill"></i> Seguimiento Real
+                                </a>
+                                <!-- Botón de calificación -->
+                                <button class="btn btn-sm btn-acento text-white btn-calificar" data-bs-toggle="modal" data-bs-target="#modalCalificar" data-orden="ORD-0012" data-prod="Manta a Telar Mapuche">
+                                    <i class="bi bi-star-fill"></i> Calificar
+                                </button>
+                            </td>
                         </tr>
+                        <!-- ORDEN ANTIGUA ENTREGADA -->
                         <tr>
-                            <td>#ORD-0034</td>
+                            <td class="fw-bold">#ORD-0034</td>
                             <td>01 Junio 2026</td>
                             <td>Vasija de Greda Tradicional (2)</td>
                             <td class="fw-bold">$30.000</td>
-                            <td><span class="badge bg-warning text-dark rounded-pill px-3">En Tránsito</span></td>
-                            <td><button class="btn btn-sm btn-outline-primary">Seguimiento</button></td>
+                            <td><span class="badge bg-success rounded-pill px-3">Entregado</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-secondary me-1" title="Ver Boleta"><i class="bi bi-receipt"></i> Boleta</button>
+                                <button class="btn btn-sm btn-acento text-white btn-calificar" data-bs-toggle="modal" data-bs-target="#modalCalificar" data-orden="ORD-0034" data-prod="Vasija de Greda">
+                                    <i class="bi bi-star-fill"></i> Calificar
+                                </button>
+                            </td>
                         </tr>
                     </tbody>
                 </table>
@@ -70,6 +99,33 @@
         </div>
     </main>
 
+    <!-- MODAL DE CALIFICACIÓN -->
+    <div class="modal fade" id="modalCalificar" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" style="color: var(--color-primario);">Calificar Producto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="mb-2">¿Qué te pareció: <strong id="nombreProdCalificar">Producto</strong>?</p>
+                    
+                    <div class="text-center text-warning display-5 mb-3" id="estrellas-rating">
+                        <i class="bi bi-star rating-star" data-rating="1" style="cursor: pointer;"></i>
+                        <i class="bi bi-star rating-star" data-rating="2" style="cursor: pointer;"></i>
+                        <i class="bi bi-star rating-star" data-rating="3" style="cursor: pointer;"></i>
+                        <i class="bi bi-star rating-star" data-rating="4" style="cursor: pointer;"></i>
+                        <i class="bi bi-star rating-star" data-rating="5" style="cursor: pointer;"></i>
+                    </div>
+
+                    <textarea id="comentario-rating" class="form-control mb-3" rows="3" placeholder="Escribe tu opinión sobre el artesano o el producto (opcional)"></textarea>
+                    <button class="btn btn-acento w-100 rounded-pill py-2" id="btn-enviar-calificacion">Enviar Reseña</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../script/script.js"></script>
 </body>
 </html>

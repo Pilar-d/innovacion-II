@@ -88,3 +88,43 @@ body {
     transform: translateY(-5px);
     box-shadow: 0 10px 20px rgba(0,0,0,0.1);
 }
+
+/* =========================================================
+   FIX OFFCANVAS: Forzar colores originales de la Sidebar en móviles
+========================================================= */
+.sidebar.offcanvas-md, 
+.sidebar.offcanvas-start {
+    background-color: var(--color-primario) !important;
+    color: white !important;
+}
+
+.sidebar .offcanvas-header {
+    background-color: var(--color-primario) !important;
+}
+
+.sidebar .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Estilos para los botones del carrito */
+#lista-carrito .input-group-text {
+    font-size: 0.85rem;
+    font-weight: bold;
+    border-color: #dee2e6;
+}
+
+#lista-carrito .btn-outline-secondary {
+    border-color: #dee2e6;
+    font-weight: bold;
+    width: 30px;
+}
+
+#lista-carrito .btn-outline-secondary:hover {
+    background-color: var(--color-secundario);
+    color: var(--color-primario);
+}
+
+#lista-carrito .btn-outline-danger:hover {
+    background-color: #fff5f5;
+    color: #dc3545;
+}

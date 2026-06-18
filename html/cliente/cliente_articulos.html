@@ -6,12 +6,29 @@
     <title>Ver Artículos - MercadoArtesano</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="/styles/estilos_panel.css">
-    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="../../styles/estilos_panel.css">
+    <link rel="stylesheet" href="../../styles/styles.css">
 </head>
 <body>
 
-    <aside class="sidebar">
+    <div class="d-md-none text-white p-3 d-flex justify-content-between align-items-center position-fixed top-0 w-100 z-3" style="background-color: var(--color-primario);">
+        <h5 class="m-0 fw-bold"><i class="bi bi-hammer me-2"></i>Catálogo</h5>
+        
+        <div class="d-flex align-items-center gap-3">
+            <button class="btn btn-outline-light position-relative btn-sm border-0" data-bs-toggle="offcanvas" data-bs-target="#carritoOffcanvas">
+                <i class="bi bi-cart3 fs-5"></i>
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="contador-carrito-invitado-movil">0</span>
+            </button>
+            <button class="btn btn-outline-light btn-sm" data-bs-toggle="offcanvas" data-bs-target="#sidebarPanel">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <aside class="sidebar offcanvas-md offcanvas-start" tabindex="-1" id="sidebarPanel">
+        <div class="offcanvas-header d-md-none justify-content-end pb-0 border-bottom" style="border-color: rgba(255,255,255,0.1) !important;">
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebarPanel"></button>
+        </div>
         <div class="perfil-sidebar">
             <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Avatar Cliente">
             <h5 class="mb-0">María Pérez</h5>
@@ -23,20 +40,27 @@
             <li><a href="cliente_miscompras.html"><i class="bi bi-bag-check me-2"></i> Mis Compras</a></li>
             <li><a href="cliente_recomendados.html"><i class="bi bi-star me-2"></i> Recomendados</a></li>
         </ul>
-        <div class="configuraciones">
+        <div class="configuraciones mt-auto">
             <ul class="menu-sidebar">
-                <li><a href="#"><i class="bi bi-gear me-2"></i> Configuraciones</a></li>
-                <li><a href="./index.html"><i class="bi bi-box-arrow-left me-2"></i> Cerrar Sesión</a></li>
+                <li><a href="cliente_configuraciones.html"><i class="bi bi-gear me-2"></i> Configuraciones</a></li>
+                <li><a href="/index.html"><i class="bi bi-box-arrow-left me-2"></i> Cerrar Sesión</a></li>
             </ul>
         </div>
     </aside>
 
-    <main class="contenido-principal">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="fw-bold">Catálogo de Artesanías</h2>
-            <div class="input-group w-25">
-                <input type="text" class="form-control" placeholder="Buscar...">
-                <button class="btn btn-outline-secondary" type="button"><i class="bi bi-search"></i></button>
+    <main class="contenido-principal mt-5 pt-4 mt-md-0 pt-md-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+            <h2 class="fw-bold m-0">Catálogo de Artesanías</h2>
+            
+            <div class="d-none d-md-flex align-items-center gap-3 w-auto">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Buscar producto...">
+                    <button class="btn btn-outline-secondary" type="button"><i class="bi bi-search"></i></button>
+                </div>
+                <button class="btn btn-outline-dark position-relative text-nowrap" data-bs-toggle="offcanvas" data-bs-target="#carritoOffcanvas">
+                    <i class="bi bi-cart3"></i> Carrito
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="contador-carrito-invitado">0</span>
+                </button>
             </div>
         </div>
         
@@ -49,7 +73,9 @@
                         <h5 class="card-title fw-bold">Vasija de Greda Tradicional</h5>
                         <p class="text-muted small">Taller Los Hornos</p>
                         <h4 class="fw-bold mt-auto" style="color: var(--color-primario);">$15.000</h4>
-                        <button class="btn btn-outline-dark w-100 mt-2 rounded-pill"><i class="bi bi-cart-plus"></i> Añadir</button>
+                        <button class="btn btn-outline-dark w-100 mt-2 rounded-pill btn-add-cart" data-id="PROD-001" data-nombre="Vasija de Greda Tradicional" data-precio="15000">
+                            <i class="bi bi-cart-plus"></i> Añadir
+                        </button>
                     </div>
                 </div>
             </div>
@@ -61,7 +87,9 @@
                         <h5 class="card-title fw-bold">Manta a Telar Mapuche</h5>
                         <p class="text-muted small">Artesanías Juanita</p>
                         <h4 class="fw-bold mt-auto" style="color: var(--color-primario);">$45.000</h4>
-                        <button class="btn btn-outline-dark w-100 mt-2 rounded-pill"><i class="bi bi-cart-plus"></i> Añadir</button>
+                        <button class="btn btn-outline-dark w-100 mt-2 rounded-pill btn-add-cart" data-id="PROD-002" data-nombre="Manta a Telar Mapuche" data-precio="45000">
+                            <i class="bi bi-cart-plus"></i> Añadir
+                        </button>
                     </div>
                 </div>
             </div>
@@ -73,13 +101,97 @@
                         <h5 class="card-title fw-bold">Anillo de Plata con Lapislázuli</h5>
                         <p class="text-muted small">Orfebrería del Valle</p>
                         <h4 class="fw-bold mt-auto" style="color: var(--color-primario);">$28.000</h4>
-                        <button class="btn btn-outline-dark w-100 mt-2 rounded-pill"><i class="bi bi-cart-plus"></i> Añadir</button>
+                        <button class="btn btn-outline-dark w-100 mt-2 rounded-pill btn-add-cart" data-id="PROD-003" data-nombre="Anillo de Plata con Lapislázuli" data-precio="28000">
+                            <i class="bi bi-cart-plus"></i> Añadir
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </main>
 
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="carritoOffcanvas" aria-labelledby="carritoLabel">
+        <div class="offcanvas-header bg-light border-bottom">
+            <h5 class="offcanvas-title fw-bold" id="carritoLabel" style="color: var(--color-primario);">Tu Carrito</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <ul id="lista-carrito" class="list-group mb-3 flex-grow-1 overflow-auto">
+                <li class="list-group-item text-center text-muted border-0 mt-5">Tu carrito está vacío</li>
+            </ul>
+            <div class="border-top pt-3">
+                <div class="d-flex justify-content-between mb-3 fs-5">
+                    <strong>Total:</strong>
+                    <strong id="total-carrito">$0</strong>
+                </div>
+                <button class="btn btn-acento w-100 py-2 fs-5" id="btn-checkout-invitado">Proceder al Pago</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalPago" tabindex="-1" aria-labelledby="modalPagoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow-lg">
+                <div class="modal-header border-0 pb-0 bg-light rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="modalPagoLabel" style="color: var(--color-primario);">
+                        <i class="bi bi-credit-card-2-front me-2"></i>Pasarela de Pago Segura
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="alert alert-info rounded-3 mb-4">
+                        <strong>Total a pagar: </strong> <span id="monto-total-pago" class="fs-5 fw-bold">$0</span>
+                    </div>
+
+                    <form id="formPagoSimulado">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small">Método de Pago</label>
+                            <select class="form-select" required>
+                                <option value="credito" selected>Tarjeta de Crédito</option>
+                                <option value="debito">Tarjeta de Débito</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small">Nombre en la Tarjeta</label>
+                            <input type="text" class="form-control" placeholder="Ej: María Pérez" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small">Número de la Tarjeta</label>
+                            <input type="text" class="form-control" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-6">
+                                <label class="form-label fw-semibold small">Vencimiento</label>
+                                <input type="text" class="form-control" placeholder="MM/AA" maxlength="5" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-semibold small">CVV</label>
+                                <input type="password" class="form-control" placeholder="123" maxlength="3" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 rounded-pill py-2 fs-5">
+                            <i class="bi bi-lock-fill me-1"></i> Confirmar Pago
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../script/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const badgeMovil = document.getElementById('contador-carrito-invitado-movil');
+            const badgePC = document.getElementById('contador-carrito-invitado');
+            
+            if(badgePC && badgeMovil) {
+                const observer = new MutationObserver(() => {
+                    badgeMovil.innerText = badgePC.innerText;
+                });
+                observer.observe(badgePC, { childList: true });
+            }
+        });
+    </script>
 </body>
 </html>

@@ -11,7 +11,17 @@
 </head>
 <body>
 
-    <aside class="sidebar">
+    <div class="d-md-none text-white p-3 d-flex justify-content-between align-items-center position-fixed top-0 w-100 z-3" style="background-color: var(--color-primario);">
+        <h5 class="m-0 fw-bold"><i class="bi bi-hammer me-2"></i>Taller Administrativo</h5>
+        <button class="btn btn-outline-light btn-sm" data-bs-toggle="offcanvas" data-bs-target="#sidebarPanel">
+            <i class="bi bi-list fs-4"></i>
+        </button>
+    </div>
+
+    <aside class="sidebar offcanvas-md offcanvas-start" tabindex="-1" id="sidebarPanel">
+        <div class="offcanvas-header d-md-none justify-content-end pb-0 border-bottom border-secondary">
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebarPanel"></button>
+        </div>
         <div class="perfil-sidebar">
             <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Avatar Artesano">
             <h5 class="mb-0">Juan Taller</h5>
@@ -23,18 +33,20 @@
             <li><a href="artesano_ordenesdecompra.html"><i class="bi bi-cart-check me-2"></i> Órdenes de Compra</a></li>
             <li><a href="artesano_misproductos.html" class="activo"><i class="bi bi-tags me-2"></i> Mis Productos</a></li>
         </ul>
-        <div class="configuraciones">
+        <div class="configuraciones mt-auto">
             <ul class="menu-sidebar">
                 <li><a href="#"><i class="bi bi-gear me-2"></i> Configuraciones</a></li>
-                <li><a href="index.html"><i class="bi bi-box-arrow-left me-2"></i> Cerrar Sesión</a></li>
+                <li><a href="/index.html"><i class="bi bi-box-arrow-left me-2"></i> Cerrar Sesión</a></li>
             </ul>
         </div>
     </aside>
 
-    <main class="contenido-principal">
+    <main class="contenido-principal mt-5 pt-4 mt-md-0 pt-md-4">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2 class="fw-bold">Mis Publicaciones</h2>
-            <button class="btn btn-acento rounded-pill px-4"><i class="bi bi-plus-lg me-2"></i>Nuevo Producto</button>
+            <button class="btn btn-acento rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#modalNuevoProducto">
+                <i class="bi bi-plus-lg me-2"></i>Nuevo Producto
+            </button>
         </div>
         
         <div class="row g-4">
@@ -78,6 +90,80 @@
         </div>
     </main>
 
+    <div class="modal fade" id="modalNuevoProducto" tabindex="-1" aria-labelledby="modalNuevoProductoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+                <div class="modal-header border-0 pb-0">
+                    <h4 class="modal-title fw-bold text-center w-100" id="modalNuevoProductoLabel" style="color: var(--color-primario);">Publicar Nueva Artesanía</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form action="#" method="POST" enctype="multipart/form-data">
+                        <div class="row g-3">
+                            <div class="col-md-12">
+                                <label class="form-label fw-semibold">Nombre de la pieza</label>
+                                <input type="text" class="form-control" placeholder="Ej: Vasija de Greda" required>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Categoría</label>
+                                <select class="form-select" required>
+                                    <option value="" selected disabled>Selecciona una opción...</option>
+                                    <option value="textil">Textil</option>
+                                    <option value="alfareria">Alfarería</option>
+                                    <option value="orfebreria">Orfebrería</option>
+                                    <option value="madera">Madera</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-semibold">Precio (CLP)</label>
+                                <input type="number" class="form-control" placeholder="$ 0" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-semibold">Stock Inicial</label>
+                                <input type="number" class="form-control" placeholder="1" min="1" required>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Descripción del Producto y Materiales</label>
+                                <textarea class="form-control" rows="3" placeholder="Describe los detalles, materiales y técnicas utilizadas..." required></textarea>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Fotografías del Producto</label>
+                                <input type="file" class="form-control" accept="image/*" multiple required>
+                                <div class="form-text">Sube fotos claras y bien iluminadas de tu artesanía.</div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Enlace al Video del Proceso Creativo (Opcional)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-link-45deg"></i></span>
+                                    <input type="url" class="form-control" placeholder="https://www.instagram.com/tu-reel-o-tiktok">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                            <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-acento rounded-pill px-4">Publicar Artesanía</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+     <script src="../../script/artesano.js"></script>
+    <script>
+        document.querySelector('#modalNuevoProducto form')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Simulación! El producto ha sido guardado exitosamente en tu catálogo.');
+            const modalEl = document.getElementById('modalNuevoProducto');
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            if (modal) modal.hide();
+        });
+    </script>
 </body>
-</html>
+</html> 

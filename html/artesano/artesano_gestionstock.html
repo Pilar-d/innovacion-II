@@ -11,7 +11,6 @@
 </head>
 <body>
 
-    <!-- TOPBAR MÓVIL -->
     <div class="d-md-none text-white p-3 d-flex justify-content-between align-items-center position-fixed top-0 w-100 z-3" style="background-color: var(--color-primario);">
         <h5 class="m-0 fw-bold"><i class="bi bi-hammer me-2"></i>Gestión de Ventas</h5>
         <button class="btn btn-outline-light btn-sm" data-bs-toggle="offcanvas" data-bs-target="#sidebarPanel">
@@ -19,7 +18,6 @@
         </button>
     </div>
 
-    <!-- SIDEBAR RESPONSIVA -->
     <aside class="sidebar offcanvas-md offcanvas-start" tabindex="-1" id="sidebarPanel">
         <div class="offcanvas-header d-md-none justify-content-end pb-0 border-bottom border-secondary">
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebarPanel"></button>
@@ -43,7 +41,6 @@
         </div>
     </aside>
 
-    <!-- CONTENIDO PRINCIPAL -->
     <main class="contenido-principal mt-5 pt-4 mt-md-0 pt-md-4">
         <h2 class="fw-bold mb-4">Control de Inventario</h2>
         
@@ -60,8 +57,63 @@
                             <th>Ajustar Stock</th>
                         </tr>
                     </thead>
-                    <!-- Contenido dinámico generado por artesano.js -->
                     <tbody id="lista-inventario">
+                        <tr>
+                            <td class="text-muted fw-bold">#TXT-01</td>
+                            <td class="fw-semibold">Manta a Telar Mapuche</td>
+                            <td>Textil</td>
+                            <td class="fs-5 fw-bold text-dark">12</td>
+                            <td><span class="badge bg-success rounded-pill px-3">Óptimo</span></td>
+                            <td>
+                                <div class="input-group input-group-sm mx-auto mx-md-0" style="width: 110px;">
+                                    <button class="btn btn-outline-secondary" type="button">-</button>
+                                    <input type="text" class="form-control text-center bg-white" value="12" readonly>
+                                    <button class="btn btn-outline-secondary" type="button">+</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted fw-bold">#TXT-02</td>
+                            <td class="fw-semibold">Poncho de Lana Cruda</td>
+                            <td>Textil</td>
+                            <td class="fs-5 fw-bold text-danger">2</td>
+                            <td><span class="badge bg-danger rounded-pill px-3">Stock Crítico</span></td>
+                            <td>
+                                <div class="input-group input-group-sm mx-auto mx-md-0" style="width: 110px;">
+                                    <button class="btn btn-outline-secondary" type="button">-</button>
+                                    <input type="text" class="form-control text-center bg-white" value="2" readonly>
+                                    <button class="btn btn-outline-secondary" type="button">+</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted fw-bold">#ALF-01</td>
+                            <td class="fw-semibold">Vasija de Greda Tradicional</td>
+                            <td>Alfarería</td>
+                            <td class="fs-5 fw-bold text-dark">8</td>
+                            <td><span class="badge bg-success rounded-pill px-3">Óptimo</span></td>
+                            <td>
+                                <div class="input-group input-group-sm mx-auto mx-md-0" style="width: 110px;">
+                                    <button class="btn btn-outline-secondary" type="button">-</button>
+                                    <input type="text" class="form-control text-center bg-white" value="8" readonly>
+                                    <button class="btn btn-outline-secondary" type="button">+</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted fw-bold">#ORF-01</td>
+                            <td class="fw-semibold">Anillo de Plata Lapislázuli</td>
+                            <td>Orfebrería</td>
+                            <td class="fs-5 fw-bold text-dark">15</td>
+                            <td><span class="badge bg-success rounded-pill px-3">Óptimo</span></td>
+                            <td>
+                                <div class="input-group input-group-sm mx-auto mx-md-0" style="width: 110px;">
+                                    <button class="btn btn-outline-secondary" type="button">-</button>
+                                    <input type="text" class="form-control text-center bg-white" value="15" readonly>
+                                    <button class="btn btn-outline-secondary" type="button">+</button>
+                                </div>
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -74,6 +126,5 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../../script/artesano.js"></script>
 </body>
 </html>

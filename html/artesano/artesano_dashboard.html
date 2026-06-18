@@ -6,8 +6,8 @@
     <title>Portal Artesano - Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="/styles/estilos_panel.css">
-    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="../../styles/estilos_panel.css">
+    <link rel="stylesheet" href="../../styles/styles.css">
 </head>
 <body>
 
@@ -36,34 +36,34 @@
         <div class="configuraciones mt-auto">
             <ul class="menu-sidebar">
                 <li><a href="#"><i class="bi bi-gear me-2"></i> Configuraciones</a></li>
-                <li><a href="/index.html"><i class="bi bi-box-arrow-left me-2"></i> Cerrar Sesión</a></li>
+                <li><a href="../../index.html"><i class="bi bi-box-arrow-left me-2"></i> Cerrar Sesión</a></li>
             </ul>
         </div>
     </aside>
 
     <main class="contenido-principal mt-5 pt-4 mt-md-0 pt-md-4">
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="fw-bold">Dashboard Comercial</h2>
-            <button class="btn btn-outline-secondary btn-sm" onclick="cargarDatosSimulados()"><i class="bi bi-arrow-clockwise"></i> Refrescar Datos</button>
+            <h2 class="fw-bold m-0">Dashboard Comercial</h2>
+            <button class="btn btn-outline-secondary btn-sm" onclick="window.location.reload()"><i class="bi bi-arrow-clockwise"></i> Refrescar Datos</button>
         </div>
 
         <div class="row g-3 mb-4">
             <div class="col-md-4">
                 <div class="card p-3 border-0 shadow-sm rounded-4 border-start border-4 border-success">
-                    <h6 class="text-muted">Ingresos Totales (Mes)</h6>
-                    <h3 class="fw-bold" id="txt-ingresos">$0</h3>
+                    <h6 class="text-muted mb-1">Ingresos Totales (Mes)</h6>
+                    <h3 class="fw-bold m-0" id="txt-ingresos">$320.000</h3>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="card p-3 border-0 shadow-sm rounded-4 border-start border-4 border-primary">
-                    <h6 class="text-muted">Artículos Vendidos</h6>
-                    <h3 class="fw-bold" id="txt-ventas">0</h3>
+                    <h6 class="text-muted mb-1">Artículos Vendidos</h6>
+                    <h3 class="fw-bold m-0" id="txt-ventas">12</h3>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="card p-3 border-0 shadow-sm rounded-4 border-start border-4 border-warning">
-                    <h6 class="text-muted">Visitas al Perfil</h6>
-                    <h3 class="fw-bold">1,245</h3>
+                    <h6 class="text-muted mb-1">Visitas al Perfil</h6>
+                    <h3 class="fw-bold m-0">1.245</h3>
                 </div>
             </div>
         </div>
@@ -71,21 +71,84 @@
         <div class="row g-4">
             <div class="col-lg-8">
                 <div class="card p-4 border-0 shadow-sm rounded-4 h-100">
-                    <h5 class="fw-bold mb-3">Tendencia de Ventas (Últimos 6 meses)</h5>
-                    <canvas id="graficoVentas"></canvas>
+                    <h5 class="fw-bold mb-4">Tendencia de Ventas (Últimos 6 meses)</h5>
+                    
+                    <div class="d-flex justify-content-between align-items-end px-2" style="height: 220px; border-bottom: 2px solid #dee2e6;">
+                        <div class="d-flex flex-column align-items-center w-100 mx-1">
+                            <span class="small fw-semibold text-muted mb-1">$140k</span>
+                            <div class="w-70 rounded-top" style="height: 110px; background-color: rgba(139, 90, 43, 0.4); min-width: 25px;"></div>
+                            <span class="small text-secondary mt-2">Ene</span>
+                        </div>
+                        <div class="d-flex flex-column align-items-center w-100 mx-1">
+                            <span class="small fw-semibold text-muted mb-1">$210k</span>
+                            <div class="w-70 rounded-top" style="height: 160px; background-color: rgba(139, 90, 43, 0.6); min-width: 25px;"></div>
+                            <span class="small text-secondary mt-2">Feb</span>
+                        </div>
+                        <div class="d-flex flex-column align-items-center w-100 mx-1">
+                            <span class="small fw-semibold text-muted mb-1">$90k</span>
+                            <div class="w-70 rounded-top" style="height: 70px; background-color: rgba(139, 90, 43, 0.4); min-width: 25px;"></div>
+                            <span class="small text-secondary mt-2">Mar</span>
+                        </div>
+                        <div class="d-flex flex-column align-items-center w-100 mx-1">
+                            <span class="small fw-semibold text-muted mb-1">$280k</span>
+                            <div class="w-70 rounded-top" style="height: 200px; background-color: rgba(139, 90, 43, 0.8); min-width: 25px;"></div>
+                            <span class="small text-secondary mt-2">Abr</span>
+                        </div>
+                        <div class="d-flex flex-column align-items-center w-100 mx-1">
+                            <span class="small fw-semibold text-muted mb-1">$180k</span>
+                            <div class="w-70 rounded-top" style="height: 140px; background-color: rgba(139, 90, 43, 0.6); min-width: 25px;"></div>
+                            <span class="small text-secondary mt-2">May</span>
+                        </div>
+                        <div class="d-flex flex-column align-items-center w-100 mx-1">
+                            <span class="small fw-semibold text-dark mb-1">$320k</span>
+                            <div class="w-70 rounded-top" style="height: 220px; background-color: var(--color-primario, #8B5A2B); min-width: 25px;"></div>
+                            <span class="small fw-bold text-dark mt-2">Jun</span>
+                        </div>
+                    </div>
                 </div>
             </div>
+
             <div class="col-lg-4">
                 <div class="card p-4 border-0 shadow-sm rounded-4 h-100">
-                    <h5 class="fw-bold mb-3">Categorías más Vendidas</h5>
-                    <canvas id="graficoCategorias"></canvas>
+                    <h5 class="fw-bold mb-4">Categorías más Vendidas</h5>
+                    
+                    <div class="d-flex flex-column justify-content-center h-100">
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1 small fw-semibold">
+                                <span><i class="bi bi-circle-fill me-2 text-chocolate" style="color: #8B5A2B;"></i>Textil</span>
+                                <span>60%</span>
+                            </div>
+                            <div class="progress rounded-pill" style="height: 10px;">
+                                <div class="progress-bar rounded-pill" role="progressbar" style="width: 60%; background-color: #8B5A2B;"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1 small fw-semibold">
+                                <span><i class="bi bi-circle-fill me-2" style="color: #D2691E;"></i>Alfarería</span>
+                                <span>25%</span>
+                            </div>
+                            <div class="progress rounded-pill" style="height: 10px;">
+                                <div class="progress-bar rounded-pill" role="progressbar" style="width: 25%; background-color: #D2691E;"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1 small fw-semibold">
+                                <span><i class="bi bi-circle-fill me-2" style="color: #E6A15C;"></i>Orfebrería</span>
+                                <span>15%</span>
+                            </div>
+                            <div class="progress rounded-pill" style="height: 10px;">
+                                <div class="progress-bar rounded-pill" role="progressbar" style="width: 15%; background-color: #E6A15C;"></div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </div>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="../../script/artesano.js"></script>
 </body>
 </html>
